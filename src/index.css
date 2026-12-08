@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* Manual dark/light theming driven by data-theme on <html> (dark is default). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #090909;
+  --bg-soft: #101010;
+  --bg-raise: #161616;
+  --fg: #f5f3ef;
+  --muted: #a3a099;
+  --faint: #6d6b64;
+  --line: rgba(245, 243, 239, 0.12);
+  --line-strong: rgba(245, 243, 239, 0.22);
+  --accent: #d9ff3d;
+  --accent-ink: #0c0f00;
+  --accent-dim: rgba(217, 255, 61, 0.14);
+  --accent-text: #d9ff3d;
+  --yt: #ff0000;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f5f3ef;
+  --bg-soft: #edeae2;
+  --bg-raise: #ffffff;
+  --fg: #111110;
+  --muted: #5d5a52;
+  --faint: #8a867c;
+  --line: rgba(17, 17, 16, 0.14);
+  --line-strong: rgba(17, 17, 16, 0.28);
+  --accent: #c8f02e;
+  --accent-ink: #10130a;
+  --accent-dim: rgba(140, 170, 0, 0.14);
+  --accent-text: #5c7a00;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-bg-raise: var(--bg-raise);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-text: var(--accent-text);
+  --color-yt: var(--yt);
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  /* Clip (not hidden) so fixed/absolute decor and the marquee track can
+     never widen the page on small screens; clip keeps sticky working. */
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Thin, quiet scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+
+/* Custom cursor: hide the native pointer on precise pointers only. */
+@media (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button,
+  .has-custom-cursor input,
+  .has-custom-cursor textarea,
+  .has-custom-cursor select,
+  .has-custom-cursor label {
+    cursor: none;
+  }
+}
+
+/* Outlined display text */
+.text-outline {
+  -webkit-text-stroke: 1.5px var(--line-strong);
+  color: transparent;
+}
+
+/* Slow ambient drift for hero background */
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-3%, 4%, 0) scale(1.04);
+  }
+}
+.animate-drift {
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+.animate-scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 255, 61, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(217, 255, 61, 0);
+  }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-drift,
+  .animate-scroll-dot,
+  .animate-pulse-dot {
+    animation: none;
+  }
+}
