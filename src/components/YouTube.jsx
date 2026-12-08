@@ -3,6 +3,7 @@ import { person, youtube } from '../data/site'
 import { videos } from '../data/videos'
 import { YoutubeIcon } from './BrandIcons'
 import { Reveal, SectionLabel } from './Reveal'
+import { Tilt } from './Tilt'
 
 export function YouTube() {
   return (
@@ -18,11 +19,16 @@ export function YouTube() {
         <div className="mt-14 grid gap-10 lg:grid-cols-12">
           {/* Channel card */}
           <Reveal delay={0.1} className="lg:col-span-5">
-            <article className="overflow-hidden rounded-2xl border border-line bg-bg">
-              <div className="relative flex h-36 items-center justify-center bg-gradient-to-br from-yt/25 via-bg to-bg md:h-44">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-yt text-white shadow-lg shadow-yt/30">
-                  <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
-                </span>
+            <Tilt max={5} scale={1.015} className="rounded-2xl">
+              <article className="overflow-hidden rounded-2xl border border-line bg-bg">
+                <div className="relative flex h-36 items-center justify-center bg-gradient-to-br from-yt/25 via-bg to-bg md:h-44">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-yt text-white shadow-lg shadow-yt/30">
+                    <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="animate-play-ring pointer-events-none absolute left-1/2 top-1/2 -ml-8 -mt-8 h-16 w-16 rounded-full border border-white/50"
+                  />
                 <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white">
                   <YoutubeIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   YouTube
@@ -59,6 +65,7 @@ export function YouTube() {
                 </div>
               </div>
             </article>
+            </Tilt>
           </Reveal>
 
           {/* Videos gallery — driven by src/data/videos.js */}
@@ -77,19 +84,21 @@ export function YouTube() {
             ) : (
               <div className="grid gap-6 sm:grid-cols-2">
                 {videos.map((video) => (
-                  <article key={video.id} className="overflow-hidden rounded-2xl border border-line bg-bg">
-                    <div className="relative aspect-video w-full">
-                      <iframe
-                        src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-                        title={video.title || 'YouTube video'}
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                        className="absolute inset-0 h-full w-full"
-                      />
-                    </div>
-                    <p className="p-4 font-display text-base font-medium leading-snug">{video.title}</p>
-                  </article>
+                  <Tilt key={video.id} max={5} scale={1.015} className="rounded-2xl">
+                    <article className="overflow-hidden rounded-2xl border border-line bg-bg">
+                      <div className="relative aspect-video w-full">
+                        <iframe
+                          src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                          title={video.title || 'YouTube video'}
+                          loading="lazy"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                          className="absolute inset-0 h-full w-full"
+                        />
+                      </div>
+                      <p className="p-4 font-display text-base font-medium leading-snug">{video.title}</p>
+                    </article>
+                  </Tilt>
                 ))}
               </div>
             )}

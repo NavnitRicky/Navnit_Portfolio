@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Code2, Database, Server, Wrench, Globe } from 'lucide-react'
 import { alsoToolkit, skillCategories } from '../data/site'
 import { Reveal, SectionLabel } from './Reveal'
@@ -15,6 +15,7 @@ const icons = {
 export function Skills() {
   const [activeId, setActiveId] = useState('frontend')
   const active = skillCategories.find((c) => c.id === activeId)
+  const reduce = useReducedMotion()
 
   return (
     <section id="skills" className="border-y border-line bg-bg-soft/60">
@@ -78,8 +79,25 @@ export function Skills() {
                 <motion.li
                   key={skill}
                   initial={{ opacity: 0, scale: 0.92 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.04 * i, duration: 0.3 }}
+                  animate={
+                    reduce ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1, y: [0, -3, 0] }
+                  }
+                  transition={
+                    reduce
+                      ? { duration: 0.3, delay: 0.04 * i }
+                      : {
+                          opacity: { duration: 0.3, delay: 0.04 * i },
+                          scale: { duration: 0.3, delay: 0.04 * i },
+                          y: {
+                            duration: 2.8,
+                            delay: 0.7 + (i % 6) * 0.22,
+                            repeat: Infinity,
+                            ease: 'easeInOut',
+                          },
+                        }
+                  }
+                  whileHover={reduce ? undefined : { scale: 1.05, rotateX: 5 }}
+                  style={{ transformPerspective: 600 }}
                   className="group flex items-baseline gap-2 rounded-lg border border-line bg-bg px-4 py-3 transition-colors hover:border-accent/60 hover:bg-accent-dim"
                 >
                   <span className="font-mono text-[10px] text-accent-text">{String(i + 1).padStart(2, '0')}</span>

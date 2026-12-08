@@ -1,9 +1,12 @@
 import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDown, MapPin } from 'lucide-react'
 import { person } from '../data/site'
 import { GithubIcon, LinkedinIcon, YoutubeIcon } from './BrandIcons'
 import { Magnetic } from './Magnetic'
+import { Tilt } from './Tilt'
+import { HeroParticles } from './HeroParticles'
+import { FloatingShapes } from './FloatingShapes'
 import { Mail } from 'lucide-react'
 
 const line = {
@@ -39,6 +42,17 @@ export function Hero() {
   const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90])
   const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60])
 
+  // Gentle mouse parallax on the hero grid (desktop fine pointers only).
+  const gridX = useMotionValue(0)
+  const gridSX = useSpring(gridX, { stiffness: 50, damping: 20, mass: 0.6 })
+  const onHeroMove = (e) => {
+    if (reduce || window.matchMedia('(pointer: coarse)').matches) return
+    const r = ref.current?.getBoundingClientRect()
+    if (!r) return
+    gridX.set(((e.clientX - r.left) / r.width - 0.5) * 12)
+  }
+  const onHeroLeave = () => gridX.set(0)
+
   const socials = [
     { label: 'GitHub', href: person.github, Icon: GithubIcon },
     { label: 'LinkedIn', href: person.linkedin, Icon: LinkedinIcon },
@@ -47,8 +61,8 @@ export function Hero() {
   ]
 
   return (
-    <section id="top" ref={ref} className="relative overflow-hidden pt-28 md:pt-32">
-      {/* Ambient background: drifting lime glow + faint grid */}
+    <section id="top" ref={ref} onMouseMove={onHeroMove} onMouseLeave={onHeroLeave} className="relative overflow-hidden pt-28 md:pt-32">
+      {/* Ambient background: drifting lime glow + faint grid + particles + 3D shapes */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="animate-drift absolute -top-40 right-[-10%] h-[34rem] w-[34rem] rounded-full bg-accent/[0.07] blur-[120px]" />
         <div className="absolute bottom-[-20%] left-[-10%] h-[28rem] w-[28rem] rounded-full bg-accent/[0.05] blur-[110px]" />
@@ -62,10 +76,12 @@ export function Hero() {
             WebkitMaskImage: 'radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%)',
           }}
         />
+        <HeroParticles />
+        <FloatingShapes />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-        <motion.div style={{ y: textY }} className="grid items-center gap-12 pb-16 lg:grid-cols-12 lg:gap-6 lg:pb-24">
+        <motion.div style={{ x: gridSX, y: textY }} className="grid items-center gap-12 pb-16 lg:grid-cols-12 lg:gap-6 lg:pb-24">
           {/* Copy */}
           <div className="lg:col-span-7">
             <motion.p
@@ -170,20 +186,22 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.35 }}
             className="relative mx-auto w-full max-w-[320px] lg:col-span-5 lg:max-w-[380px]"
           >
-            <div className="relative overflow-hidden rounded-t-[10rem] border border-line bg-bg-soft">
-              <img
-                src={person.profilePhoto}
-                alt="Portrait of Navnit Kumar"
-                width="380"
-                height="380"
-                fetchPriority="high"
-                className="aspect-square w-full object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/25 via-transparent to-transparent"
-              />
-            </div>
+            <Tilt max={8} scale={1.02} glare glow className="relative rounded-t-[10rem]">
+              <div className="relative overflow-hidden rounded-t-[10rem] border border-line bg-bg-soft">
+                <img
+                  src={person.profilePhoto}
+                  alt="Portrait of Navnit Kumar"
+                  width="380"
+                  height="380"
+                  fetchPriority="high"
+                  className="aspect-square w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/25 via-transparent to-transparent"
+                />
+              </div>
+            </Tilt>
             <div className="mt-4 flex items-start justify-between gap-4 font-mono text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted">
               <span>
                 Navnit Kumar

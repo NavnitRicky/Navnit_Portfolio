@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check, Rocket } from 'lucide-react'
 import { projects } from '../data/site'
 import { Reveal, SectionLabel } from './Reveal'
+import { Tilt } from './Tilt'
 
 function TechLabels({ tech }) {
   return (
@@ -177,13 +178,17 @@ export function Projects() {
         </Reveal>
 
         <Reveal delay={0.1} className="mt-14">
-          <FlagshipProject project={flagship} />
+          <Tilt max={7} glare scale={1.01} className="rounded-2xl">
+            <FlagshipProject project={flagship} />
+          </Tilt>
         </Reveal>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           {rest.map((p, i) => (
             <Reveal key={p.number} delay={0.1 + i * 0.1}>
-              <SecondaryProject project={p} />
+              <Tilt max={7} glare scale={1.02} className="rounded-2xl">
+                <SecondaryProject project={p} />
+              </Tilt>
             </Reveal>
           ))}
         </div>
