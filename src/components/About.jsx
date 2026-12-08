@@ -56,7 +56,7 @@ export function About() {
                 width="380"
                 height="380"
                 loading="lazy"
-                className="aspect-square w-full rounded-2xl border border-line object-cover"
+                className="aspect-square w-full rounded-2xl border border-line object-cover shadow-card"
               />
               <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
                 The developer
@@ -71,7 +71,7 @@ export function About() {
                 width="460"
                 height="1024"
                 loading="lazy"
-                className="aspect-[9/13] w-full rounded-2xl border border-line object-cover object-top"
+                className="aspect-[9/13] w-full rounded-2xl border border-line object-cover object-top shadow-card"
               />
               <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
                 Off the screen

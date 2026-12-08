@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion'
 
 /**
- * Custom cursor (desktop, fine pointers only). A small lime dot follows
+ * Custom cursor (desktop, fine pointers only). A small accent dot follows
  * the pointer instantly; a ring lags behind and grows over interactive
  * elements. Native cursor is hidden via the .has-custom-cursor class
  * in index.css. Disabled entirely on touch / reduced-motion.

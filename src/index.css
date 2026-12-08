@@ -16,23 +16,42 @@
   --accent-ink: #0c0f00;
   --accent-dim: rgba(217, 255, 61, 0.14);
   --accent-text: #d9ff3d;
+  --accent-sky: #0ea5e9;
   --yt: #ff0000;
+  /* Theme-aware effect colors — these values match the previous hardcoded
+     dark-mode colors exactly, so dark renders identically. */
+  --accent-pulse: rgba(217, 255, 61, 0.55);
+  --glare-rgb: 245, 243, 239;
+  --sheen: rgba(245, 243, 239, 0.14);
+  --particle-accent: 217, 255, 61;
+  --particle-dot: 245, 243, 239;
+  /* Soft shadows: transparent no-ops in dark (cards stay flat, as before). */
+  --card-shadow: 0 0 #0000;
+  --lift-shadow: 0 0 #0000;
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f5f3ef;
-  --bg-soft: #edeae2;
+  --bg: #f8fafc;
+  --bg-soft: #ffffff;
   --bg-raise: #ffffff;
-  --fg: #111110;
-  --muted: #5d5a52;
-  --faint: #8a867c;
-  --line: rgba(17, 17, 16, 0.14);
-  --line-strong: rgba(17, 17, 16, 0.28);
-  --accent: #c8f02e;
-  --accent-ink: #10130a;
-  --accent-dim: rgba(140, 170, 0, 0.14);
-  --accent-text: #5c7a00;
+  --fg: #111827;
+  --muted: #64748b;
+  --faint: #7e8ca3;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #635bff;
+  --accent-ink: #ffffff;
+  --accent-dim: #eef2ff;
+  --accent-text: #4f46e5;
+  --accent-sky: #0ea5e9;
+  --accent-pulse: rgba(99, 91, 255, 0.45);
+  --glare-rgb: 99, 91, 255;
+  --sheen: rgba(99, 91, 255, 0.16);
+  --particle-accent: 99, 91, 255;
+  --particle-dot: 14, 165, 233;
+  --card-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 10px 28px -14px rgb(99 91 255 / 0.16);
+  --lift-shadow: 0 2px 6px rgb(15 23 42 / 0.06), 0 24px 48px -20px rgb(99 91 255 / 0.28);
   color-scheme: light;
 }
 
@@ -49,7 +68,10 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-dim: var(--accent-dim);
   --color-accent-text: var(--accent-text);
+  --color-accent-sky: var(--accent-sky);
   --color-yt: var(--yt);
+  --shadow-card: var(--card-shadow);
+  --shadow-lift: var(--lift-shadow);
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
@@ -145,10 +167,10 @@ body {
 @keyframes pulse-dot {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(217, 255, 61, 0.55);
+    box-shadow: 0 0 0 0 var(--accent-pulse);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(217, 255, 61, 0);
+    box-shadow: 0 0 0 6px transparent;
   }
 }
 .animate-pulse-dot {
@@ -215,6 +237,23 @@ body {
 }
 .animate-play-ring {
   animation: play-ring 2.4s ease-out infinite;
+}
+
+/* Light-mode hero wash: soft indigo + sky lighting over the off-white
+   background. Hidden in dark — dark keeps its existing ambient blobs. */
+.hero-wash {
+  display: none;
+}
+[data-theme="light"] .hero-wash {
+  display: block;
+  background:
+    radial-gradient(55% 45% at 78% 0%, rgb(14 165 233 / 0.1), transparent 65%),
+    radial-gradient(50% 40% at 8% 8%, rgb(99 91 255 / 0.1), transparent 60%),
+    linear-gradient(180deg, #eef2ff 0%, rgb(238 242 255 / 0) 42%);
+}
+/* Second hero blob turns sky blue in light mode (stays lime in dark). */
+[data-theme="light"] .hero-blob-sky {
+  background-color: rgb(14 165 233 / 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {

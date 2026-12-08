@@ -20,7 +20,7 @@ export function YouTube() {
           {/* Channel card */}
           <Reveal delay={0.1} className="lg:col-span-5">
             <Tilt max={5} scale={1.015} className="rounded-2xl">
-              <article className="overflow-hidden rounded-2xl border border-line bg-bg">
+              <article className="overflow-hidden rounded-2xl border border-line bg-bg shadow-card">
                 <div className="relative flex h-36 items-center justify-center bg-gradient-to-br from-yt/25 via-bg to-bg md:h-44">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-yt text-white shadow-lg shadow-yt/30">
                     <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
@@ -85,7 +85,7 @@ export function YouTube() {
               <div className="grid gap-6 sm:grid-cols-2">
                 {videos.map((video) => (
                   <Tilt key={video.id} max={5} scale={1.015} className="rounded-2xl">
-                    <article className="overflow-hidden rounded-2xl border border-line bg-bg">
+                    <article className="overflow-hidden rounded-2xl border border-line bg-bg shadow-card">
                       <div className="relative aspect-video w-full">
                         <iframe
                           src={`https://www.youtube-nocookie.com/embed/${video.id}`}

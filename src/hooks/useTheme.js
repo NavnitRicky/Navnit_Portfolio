@@ -17,6 +17,9 @@ export function useTheme() {
     document.documentElement.setAttribute('data-theme', theme)
     document.documentElement.style.colorScheme = theme
     window.localStorage.setItem(STORAGE_KEY, theme)
+    // Keep the browser chrome / status-bar color in sync with the theme.
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#090909' : '#f8fafc')
   }, [theme])
 
   const toggle = useCallback(() => {

@@ -25,7 +25,7 @@ export function Tilt({ children, max = 7, scale = 1.02, glare = false, glow = fa
   const sRotateY = useSpring(rotateY, { stiffness: 220, damping: 18, mass: 0.4 })
   const sScale = useSpring(scaleMV, { stiffness: 200, damping: 20 })
   const sHover = useSpring(hover, { stiffness: 200, damping: 20 })
-  const glareBg = useMotionTemplate`radial-gradient(520px circle at ${glareX}px ${glareY}px, rgba(245, 243, 239, 0.09), transparent 60%)`
+  const glareBg = useMotionTemplate`radial-gradient(520px circle at ${glareX}px ${glareY}px, rgba(var(--glare-rgb), 0.09), transparent 60%)`
 
   if (reduce) {
     return <div className={className}>{children}</div>

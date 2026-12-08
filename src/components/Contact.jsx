@@ -62,7 +62,7 @@ export function Contact() {
             {status === 'success' ? (
               <div
                 role="status"
-                className="flex min-h-[24rem] flex-col items-start justify-center rounded-2xl border border-accent/40 bg-accent-dim p-8 md:p-10"
+                className="flex min-h-[24rem] flex-col items-start justify-center rounded-2xl border border-accent/40 bg-accent-dim p-8 shadow-card md:p-10"
               >
                 <CheckCircle2 className="h-10 w-10 text-accent-text" aria-hidden="true" />
                 <h3 className="mt-5 font-display text-3xl font-bold tracking-tight">Message sent.</h3>
@@ -161,7 +161,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-ink transition-all hover:scale-[1.03] disabled:cursor-wait disabled:opacity-70"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-ink shadow-card transition-all hover:scale-[1.03] hover:shadow-lift disabled:cursor-wait disabled:opacity-70"
                 >
                   {status === 'sending' ? (
                     <>
@@ -181,7 +181,7 @@ export function Contact() {
 
           {/* Direct links */}
           <Reveal delay={0.18} className="lg:col-span-5">
-            <div className="space-y-px overflow-hidden rounded-2xl border border-line bg-line">
+            <div className="space-y-px overflow-hidden rounded-2xl border border-line bg-line shadow-card">
               {[
                 { label: 'Email', value: person.email, href: `mailto:${person.email}`, Icon: Mail },
                 { label: 'GitHub', value: 'github.com/NavnitRicky', href: person.github, Icon: GithubIcon },

@@ -10,7 +10,7 @@ export function FloatingShapes() {
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
       {/* Metallic ring — top right, above the portrait */}
       <div className="animate-float-y absolute right-[4%] top-[10%]">
-        <div className="animate-spin-ring h-[104px] w-[104px] rounded-full border border-accent/30 [background:radial-gradient(circle_at_35%_30%,rgba(245,243,239,0.14),transparent_55%)]" />
+        <div className="animate-spin-ring h-[104px] w-[104px] rounded-full border border-accent/30 [background:radial-gradient(circle_at_35%_30%,var(--sheen),transparent_55%)]" />
       </div>
       {/* Wireframe cube — bottom left */}
       <div className="animate-float-y absolute bottom-[20%] left-[3%]" style={{ animationDelay: '1.4s' }}>

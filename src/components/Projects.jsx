@@ -20,7 +20,7 @@ function TechLabels({ tech }) {
 
 function FlagshipProject({ project }) {
   return (
-    <article className="overflow-hidden rounded-2xl border border-line bg-bg-soft">
+    <article className="overflow-hidden rounded-2xl border border-line bg-bg-soft shadow-card transition-shadow hover:shadow-lift">
       <div className="grid lg:grid-cols-2">
         {/* Visual panel — typographic, no fake screenshot */}
         <div className="relative flex min-h-[22rem] flex-col justify-between overflow-hidden border-b border-line bg-bg p-8 md:p-10 lg:border-b-0 lg:border-r">
@@ -99,7 +99,7 @@ function FlagshipProject({ project }) {
               href={project.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-ink transition-transform hover:scale-[1.03]"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-ink shadow-card transition-all hover:scale-[1.03] hover:shadow-lift"
             >
               Visit Live Site
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -113,7 +113,7 @@ function FlagshipProject({ project }) {
 
 function SecondaryProject({ project, align = 'left' }) {
   return (
-    <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-bg-soft p-8 transition-colors hover:border-line-strong md:p-10">
+    <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-bg-soft p-8 shadow-card transition-all hover:border-line-strong hover:shadow-lift md:p-10">
       <div className="flex items-start justify-between gap-4">
         <p className="font-display text-6xl font-bold text-outline transition-colors group-hover:text-accent md:text-7xl">
           {project.number}

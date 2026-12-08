@@ -62,10 +62,11 @@ export function Hero() {
 
   return (
     <section id="top" ref={ref} onMouseMove={onHeroMove} onMouseLeave={onHeroLeave} className="relative overflow-hidden pt-28 md:pt-32">
-      {/* Ambient background: drifting lime glow + faint grid + particles + 3D shapes */}
+      {/* Ambient background: gradient wash (light) / drifting accent glow + faint grid + particles + 3D shapes */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="hero-wash absolute inset-0" />
         <div className="animate-drift absolute -top-40 right-[-10%] h-[34rem] w-[34rem] rounded-full bg-accent/[0.07] blur-[120px]" />
-        <div className="absolute bottom-[-20%] left-[-10%] h-[28rem] w-[28rem] rounded-full bg-accent/[0.05] blur-[110px]" />
+        <div className="hero-blob-sky absolute bottom-[-20%] left-[-10%] h-[28rem] w-[28rem] rounded-full bg-accent/[0.05] blur-[110px]" />
         <div
           className="absolute inset-0 opacity-[0.35]"
           style={{
@@ -131,7 +132,7 @@ export function Hero() {
               <Magnetic>
                 <a
                   href="#about"
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-ink transition-transform hover:scale-[1.03]"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-ink shadow-card transition-all hover:scale-[1.03] hover:shadow-lift"
                 >
                   Explore My Universe
                   <ArrowDown className="h-4 w-4" />
@@ -187,7 +188,7 @@ export function Hero() {
             className="relative mx-auto w-full max-w-[320px] lg:col-span-5 lg:max-w-[380px]"
           >
             <Tilt max={8} scale={1.02} glare glow className="relative rounded-t-[10rem]">
-              <div className="relative overflow-hidden rounded-t-[10rem] border border-line bg-bg-soft">
+              <div className="relative overflow-hidden rounded-t-[10rem] border border-line bg-bg-soft shadow-card">
                 <img
                   src={person.profilePhoto}
                   alt="Portrait of Navnit Kumar"

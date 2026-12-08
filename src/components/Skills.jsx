@@ -98,7 +98,7 @@ export function Skills() {
                   }
                   whileHover={reduce ? undefined : { scale: 1.05, rotateX: 5 }}
                   style={{ transformPerspective: 600 }}
-                  className="group flex items-baseline gap-2 rounded-lg border border-line bg-bg px-4 py-3 transition-colors hover:border-accent/60 hover:bg-accent-dim"
+                  className="group flex items-baseline gap-2 rounded-lg border border-line bg-bg px-4 py-3 transition-all hover:border-accent/60 hover:bg-accent-dim hover:shadow-card"
                 >
                   <span className="font-mono text-[10px] text-accent-text">{String(i + 1).padStart(2, '0')}</span>
                   <span className="font-display text-lg font-medium tracking-tight">{skill}</span>

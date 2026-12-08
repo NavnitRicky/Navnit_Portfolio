@@ -1,7 +1,7 @@
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 
 /**
- * Thin lime scroll-progress bar pinned to the very top of the viewport,
+ * Thin accent scroll-progress bar pinned to the very top of the viewport,
  * above the header (z-50) and the mobile menu (z-60). Driven by the
  * page scroll position; the spring smooths it without lagging behind.
  */

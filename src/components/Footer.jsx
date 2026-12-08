@@ -29,7 +29,7 @@ export function Footer() {
               <Magnetic>
                 <a
                   href={`mailto:${person.email}`}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-ink transition-transform hover:scale-[1.03]"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-ink shadow-card transition-all hover:scale-[1.03] hover:shadow-lift"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   Email Me

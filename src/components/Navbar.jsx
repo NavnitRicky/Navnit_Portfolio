@@ -52,7 +52,7 @@ export function Navbar({ theme, onToggleTheme }) {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled ? 'border-b border-line bg-bg/85 backdrop-blur-md' : 'border-b border-transparent'
+          scrolled ? 'border-b border-line bg-bg/85 shadow-card backdrop-blur-md' : 'border-b border-transparent'
         }`}
       >
       <nav
@@ -106,7 +106,7 @@ export function Navbar({ theme, onToggleTheme }) {
             <a
               href={person.resume}
               download
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent-ink transition-transform hover:scale-[1.03]"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent-ink shadow-card transition-all hover:scale-[1.03] hover:shadow-lift"
             >
               <Download className="h-3.5 w-3.5" />
               Resume
