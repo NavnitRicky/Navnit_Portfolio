@@ -79,7 +79,7 @@ export const experience = [
   {
     role: 'Frontend Developer Intern',
     company: 'Innovience Internship Platform',
-    companyUrl: 'https://innovienc.in',
+    companyUrl: 'https://www.innovience.in/',
     period: 'July 2025 — September 2025',
     location: 'Remote',
     achievements: [
@@ -96,11 +96,37 @@ export const experience = [
 export const projects = [
   {
     number: '01',
+    title: 'Innovience',
+    role: 'Frontend Developer — Team Contributor',
+    kind: 'Flagship',
+    url: 'https://www.innovience.in/',
+    urlLabel: 'www.innovience.in',
+    tagline: 'Internship · Skill Development · Live',
+    liveLabel: 'Live at www.innovience.in',
+    description:
+      'Contributing as part of the team at Innovience — an internship and skill development platform offering paid, real-world project internships for students in AI, ML, and web development.',
+    features: [
+      'Built 20+ responsive React.js components',
+      'Integrated Supabase and REST APIs',
+      'Implemented authentication and JWT session management',
+    ],
+    tech: ['React.js', 'Supabase', 'REST APIs', 'JWT'],
+    metrics: [
+      { value: '20+', label: 'React components built' },
+      { value: '500+', label: 'Active users supported' },
+      { value: '60%', label: 'Fewer login issues' },
+      { value: '1.8×', label: 'Faster page load' },
+    ],
+  },
+  {
+    number: '02',
     title: 'PadhaiXpress',
     role: 'Founder & Full-Stack Developer',
-    kind: 'Flagship',
+    kind: 'Live',
     url: 'https://padhaixpress.in',
     urlLabel: 'padhaixpress.in',
+    tagline: 'Ed-tech · Student platform · Live',
+    liveLabel: 'Live at padhaixpress.in',
     description:
       'An educational technology platform that makes student printing, educational resources, book resale, and mentorship more accessible.',
     features: [
@@ -120,7 +146,7 @@ export const projects = [
     ],
   },
   {
-    number: '02',
+    number: '03',
     title: 'Roommitra',
     role: 'Concept',
     kind: 'Concept',
@@ -132,7 +158,7 @@ export const projects = [
     metrics: [],
   },
   {
-    number: '03',
+    number: '04',
     title: 'Hospital Management System',
     role: 'Full-Stack Developer',
     kind: 'Open Source',
@@ -145,7 +171,7 @@ export const projects = [
     metrics: [],
   },
   {
-    number: '04',
+    number: '05',
     title: 'AI Personal Agent',
     role: 'Personal Project',
     kind: 'In Progress',

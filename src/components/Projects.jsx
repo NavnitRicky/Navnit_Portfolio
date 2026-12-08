@@ -42,18 +42,24 @@ function FlagshipProject({ project }) {
           </div>
           <div className="relative">
             <p className="font-display text-[16vw] font-bold leading-[0.9] tracking-[-0.04em] sm:text-7xl lg:text-[4.6rem]">
-              Padha<span className="text-accent">i</span>
-              <br />
-              Xpress<span className="text-accent">.</span>
+              {project.title.split(' ').map((word, i, arr) => (
+                <span key={word}>
+                  {word}
+                  {i < arr.length - 1 && <br />}
+                </span>
+              ))}
+              <span className="text-accent">.</span>
             </p>
-            <p className="mt-5 font-mono text-xs uppercase tracking-[0.25em] text-muted">
-              Ed-tech · Student platform · Live
-            </p>
+            {project.tagline && (
+              <p className="mt-5 font-mono text-xs uppercase tracking-[0.25em] text-muted">{project.tagline}</p>
+            )}
           </div>
-          <div className="relative flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
-            <span className="inline-block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-            Live at padhaixpress.in
-          </div>
+          {project.liveLabel && (
+            <div className="relative flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
+              <span className="inline-block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+              {project.liveLabel}
+            </div>
+          )}
         </div>
 
         {/* Details */}
