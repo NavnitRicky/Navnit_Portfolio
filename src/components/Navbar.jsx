@@ -42,12 +42,19 @@ export function Navbar({ theme, onToggleTheme }) {
     }
   }, [open ])
 
+  // NOTE: the mobile menu is rendered as a sibling of <header>, NOT inside it.
+  // The header uses backdrop-blur when scrolled, and backdrop-filter makes
+  // an element the containing block for fixed descendants — a menu nested
+  // inside it would be sized to the header bar, its links overflowing with
+  // no background behind them (page content, e.g. YouTube embeds, bleeding
+  // through). As a sibling, `fixed inset-0` is relative to the viewport.
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'border-b border-line bg-bg/85 backdrop-blur-md' : 'border-b border-transparent'
-      }`}
-    >
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled ? 'border-b border-line bg-bg/85 backdrop-blur-md' : 'border-b border-transparent'
+        }`}
+      >
       <nav
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-[4.5rem] md:px-8"
         aria-label="Main navigation"
@@ -117,6 +124,7 @@ export function Navbar({ theme, onToggleTheme }) {
           </button>
         </div>
       </nav>
+      </header>
 
       <AnimatePresence>
         {open && (
@@ -125,7 +133,7 @@ export function Navbar({ theme, onToggleTheme }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex flex-col bg-bg px-6 pb-10 pt-5"
+            className="fixed inset-0 z-[60] flex flex-col bg-bg px-6 pb-10 pt-5"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
@@ -177,6 +185,6 @@ export function Navbar({ theme, onToggleTheme }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   )
 }
