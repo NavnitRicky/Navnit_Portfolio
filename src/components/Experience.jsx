@@ -31,7 +31,18 @@ export function Experience() {
               <h3 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">{job.role}</h3>
               <p className="mt-2 flex items-center gap-2 text-lg text-muted">
                 <Briefcase className="h-4 w-4 text-accent-text" aria-hidden="true" />
-                {job.company}
+                {job.companyUrl ? (
+                  <a
+                    href={job.companyUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent-text"
+                  >
+                    {job.company}
+                  </a>
+                ) : (
+                  job.company
+                )}
               </p>
 
               <ul className="mt-8 grid gap-x-10 gap-y-4 md:grid-cols-2">

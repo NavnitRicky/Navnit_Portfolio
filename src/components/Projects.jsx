@@ -165,7 +165,7 @@ export function Projects() {
             </h2>
             <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-faint">
               <Rocket className="h-4 w-4 text-accent-text" aria-hidden="true" />
-              03 projects · 01 flagship
+              {String(projects.length).padStart(2, '0')} projects · 01 flagship
             </p>
           </div>
         </Reveal>

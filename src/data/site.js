@@ -79,6 +79,7 @@ export const experience = [
   {
     role: 'Frontend Developer Intern',
     company: 'Innovience Internship Platform',
+    companyUrl: 'https://innovienc.in',
     period: 'July 2025 — September 2025',
     location: 'Remote',
     achievements: [
@@ -141,6 +142,24 @@ export const projects = [
       'A full-stack hospital management application designed to manage patient information and hospital operations.',
     features: ['Patient information management', 'Hospital operations'],
     tech: ['Java', 'Spring Boot', 'MySQL', 'React.js'],
+    metrics: [],
+  },
+  {
+    number: '04',
+    title: 'AI Personal Agent',
+    role: 'Personal Project',
+    kind: 'In Progress',
+    url: 'https://github.com/NavnitRicky/AI-personal-Agent',
+    urlLabel: 'GitHub Repository',
+    description:
+      'A personal voice AI assistant I am building now. Talk to it, it transcribes your voice, answers with Groq, and speaks the reply back — and it remembers, only with your approval.',
+    features: [
+      'Voice chat — Groq Whisper transcription and GPT-OSS answers',
+      'Spoken replies with the browser voice, or text-only mode',
+      'Memory that saves only with your approval (Supabase)',
+      'Browser automation agent for research tasks (Playwright)',
+    ],
+    tech: ['React.js', 'Node.js', 'Express.js', 'Groq', 'Supabase', 'Electron'],
     metrics: [],
   },
 ]
